@@ -1,0 +1,26 @@
+#!/bin/bash
+set -e
+
+SKILL_DIR="$(cd "$(dirname "$0")" && pwd)"
+CLAUDE_SKILLS="$HOME/.claude/skills"
+
+echo "Installing obsidian-wiki-skills..."
+
+for skill in file compile qa lint connect consolidate; do
+  TARGET="$CLAUDE_SKILLS/obsidian-wiki-$skill"
+  rm -rf "$TARGET"
+  ln -sf "$SKILL_DIR/skills/$skill" "$TARGET"
+  echo "  linked: /obsidian-wiki-$skill"
+done
+
+echo ""
+echo "obsidian-wiki-skills ready."
+echo "Available commands:"
+echo "  /obsidian-wiki-file        Archive a single clipping"
+echo "  /obsidian-wiki-compile     Batch-compile all raw/ files"
+echo "  /obsidian-wiki-qa          Query the wiki"
+echo "  /obsidian-wiki-lint        Check cross-references and gaps"
+echo "  /obsidian-wiki-connect     Discover hidden connections"
+echo "  /obsidian-wiki-consolidate Merge, split, restructure"
+echo ""
+echo "Restart Claude Code to activate."
